@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "limitism:block/dev_multiblock/zmp_side",
+    "front": "limitism:block/dev_multiblock/zmp_controller_off",
+    "side": "limitism:block/dev_multiblock/zmp_side"
+  }
+}

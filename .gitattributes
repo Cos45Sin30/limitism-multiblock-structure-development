@@ -1,0 +1,10 @@
+* text=auto
+*.java text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ps1 text eol=lf
+*.yml text eol=lf
+*.png binary
+# Preserve the exact bytes recorded in the copied-source manifest.
+src/** -text
+LICENSE -text

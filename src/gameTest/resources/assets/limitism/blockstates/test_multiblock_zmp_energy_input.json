@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "limitism:block/test_multiblock_zmp_energy_input"
+    }
+  }
+}

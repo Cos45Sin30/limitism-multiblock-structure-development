@@ -1,0 +1,532 @@
+{
+  "title": "Limitism Multiblock Structure Development Approach",
+  "source_project": "Limitism",
+  "source_version": "12.1.2-r14 development snapshot",
+  "source_snapshot_date": "2026-12-17",
+  "source_revision": "No Git revision was available for the source working directory",
+  "target": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.244",
+    "java": 21
+  },
+  "scope": "Multiblock module, one capacity policy helper, associated tests and English-only demonstration resources",
+  "excluded": "All other Limitism source, original project build, private planning, research library, raw logs, worlds, dependencies and credentials",
+  "files": [
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/GridPos.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/GridPos.java",
+      "sha256": "3b7365592bdc4bdc406427b0696293ca01a3d0505eea270e836d9805acf78a4b",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_fluid_input.json",
+      "sha256": "ffa46924209d35595ab55a8a250bc6cb47b237e6547b9e9cd486e6c0f38a5cb7",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_energy_input.json",
+      "sha256": "922dadf2585dbbf7901af0114922a55c5e826c0e381a2e35c97eab606a4389da",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_item_output.json",
+      "sha256": "3ea4a1ce28f77f6a7245d11684350f70eb1b94b0849e874bbe9b147d31be431b",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_item_input.json",
+      "sha256": "c33f3a28b2ce16364115edd4641de0dd3eddc96c6042ebeb99c5495da388fd0b",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_fluid_output.json",
+      "sha256": "88785f44dcc6416895faf5b9fa13d0a394a46e9b6e4b3872d8906bf6d510a6f2",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_fluid_input.json",
+      "sha256": "50bfaeecaa64db6c944f3584ac78f5da577a11ab887327da784319f50c0c6d54",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_dp_energy_input.json",
+      "sha256": "5f8e04ce270c204e558c615c35950b1aef8d35546e7a6f9d07aa2eeccb4841a1",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_demo_controller_dp.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_demo_controller_dp.json",
+      "sha256": "bd93668b34f2c6da903bfe8864a90c3a3c3b0e10369c61535c45d70d4cf3d6e4",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_core.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_core.json",
+      "sha256": "82969086671d775f4c311ad7c27ad787f160f4c263c4e39d1459a3ff4ddb8987",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_controller_zmp.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_controller_zmp.json",
+      "sha256": "7f2d3ed1ead9da6317f41bf03748a72a9b948e5868adfd84f898c0f9e97bafbf",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_controller_dp.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_controller_dp.json",
+      "sha256": "c53b132ae51de4ce7ea36fe9d128015cdf7cbd3ad9a9e3af4c4b4436842d7f04",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_casing.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_casing.json",
+      "sha256": "4597cf37a6971d197d54500b355be2e8bc06cbb9a170f6f3a341e42c3ccde367",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_item_output.json",
+      "sha256": "d14474df17bfba1880f86f7a485250f884ccc3deba4976e16a7df654368a3c16",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_item_input.json",
+      "sha256": "70d25b2b2f9c257deadd670e34387f0717b1a1e170873ef5d4f77330ba477d11",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_fluid_output.json",
+      "sha256": "b64cbf07415d178881bc2a55341684d2fac11584d67c8b5257b9ebf5f372d4a3",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_fluid_input.json",
+      "sha256": "50bbef11f1e5e5cd71235c056c826bceac10b075496668fe12e07ba0b5d102b4",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_zmp_energy_input.json",
+      "sha256": "9b375e79ce3a4d4188dc53559e225a51594f5bcb521ba3e905df7a022cb343a0",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_fluid_output.json",
+      "sha256": "ed35d3219d46b2ab59a6bafe62ba03cd9c1d907bad2bff1ad8e27746d82f2bb3",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_item_input.json",
+      "sha256": "3c1659328363f0efee8859dea94ed3bbf7b0538713b5dae81ebbc9a729b8b0f7",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/item/test_multiblock_zmp_item_output.json",
+      "sha256": "91701c5145c5824ada388e8072bd7be64a002fa3ab177fe926f3f6b26aa2047d",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/casing.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/casing.png",
+      "sha256": "ac6488e43b1d5dd58d2a522eb96c784cbd3495a5d18507171601af2ae263e445",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism_demo/lang/en_us.json",
+      "origin": "src/gameTest/resources/assets/limitism_demo/lang/en_us.json",
+      "sha256": "10845973d0e522f3b2b93e10438fa1f086712ff1235038360718522d03b4afeb",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_side.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_side.png",
+      "sha256": "5fe0d92c3fe8146e8d60fa89a59b8bfe391d21326917d924399ac5ae4bb6319a",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_item_output.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_item_output.png",
+      "sha256": "2053c63cba675af1ae12050cdc4f459523603c685db26fcd507b3d95ec5742ff",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_item_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_item_input.png",
+      "sha256": "bca2b0883011418938f17d10c04e76f1e0d6af61261e3f0ef6810f061ea91de6",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_fluid_output.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_fluid_output.png",
+      "sha256": "25eb49901273dccc48a8acda5ed405b46c77070b1381c68d4482a10a644b7db0",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_fluid_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_fluid_input.png",
+      "sha256": "a354f117f4eaa2fa83c99d2bad69f01588b8658f69672d52575215a9581d04a7",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_energy_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_energy_input.png",
+      "sha256": "cd5d6504f967ee78b0f1be1a2eb9fb6ec1104016bbfda525b3a1e52c4753d7c0",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_controller_on.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_controller_on.png",
+      "sha256": "9dc81d7b3274ef74203893573ecf3157fe6c408774127d3deb3ba6a20210a365",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_item_output.json",
+      "sha256": "2026cdee6979d637e1491fc7cc7b697330b26f1572d9c58cc7676c0163805176",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_controller_off.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/zmp_controller_off.png",
+      "sha256": "1d983ef66afe64dadbf1208f1298dca6c8cb112a96d544f79d18c10d6592a69e",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_item_output.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_item_output.png",
+      "sha256": "4c9447c4dbea1fa8ca62eeaf084557a84fcb9f8fb177159c3fce7522c6ae4ae8",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_item_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_item_input.png",
+      "sha256": "38209615afe8ff5d195e1ed1b9d568dac2f0c489a4cc27b243046dfefa843008",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_fluid_output.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_fluid_output.png",
+      "sha256": "102dd226de2903e2d5b8cac9e68eb849e945010fecc0cfc383d3d8a3c9dc16ba",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_fluid_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_fluid_input.png",
+      "sha256": "78f29b98b6f0ca0bf0b36cc7393fdc2d59c31796994414134820811a7975a584",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_energy_input.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_energy_input.png",
+      "sha256": "ba3624641bbe531a3701409905242c62c27522324f9308108972cd227094ba45",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_controller_on.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_controller_on.png",
+      "sha256": "ed2bd95d52b764a29b3d17c3940351f7ea520f53767d76fe924fb6648f63becd",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_controller_off.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_controller_off.png",
+      "sha256": "81c8ed82cfe46c04b3e80f65328a3e4321be03b709f136241fc3fee78ebe987c",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/core.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/core.png",
+      "sha256": "5ab7ba6919eb8aa6a6120e1cba58617c789d001ac5925f5c10e06bd80ff9fbbe",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_side.png",
+      "origin": "src/gameTest/resources/assets/limitism/textures/block/dev_multiblock/dp_side.png",
+      "sha256": "2b338193ca464ffa9a8af3e1e970feacb968b8b468dcb1a3ff37786199244ebc",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_item_input.json",
+      "sha256": "6b5943f90a4490caf639eb6b6ba3670db8e5bf437e9fbc406fcd0c96982177c6",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_fluid_output.json",
+      "sha256": "0e4690f4dffec1b23872457eb8eb65ae751acc3c74dc6618f87bfb06a388cfbe",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_fluid_input.json",
+      "sha256": "aa06f85956dc2b9b2fe7a60c06a2361ea6503663610690c379b4547a7ad90eba",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_controller_dp.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_controller_dp.json",
+      "sha256": "902c68943da2375e4b811eab29fccbec482f37c45d7916f524c6392899b89332",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_casing.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_casing.json",
+      "sha256": "29026a272f10a1b6a087ae155c29bd04e41512925750a8544aab81ed56bde924",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockGameTests.java",
+      "origin": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockGameTests.java",
+      "sha256": "4bd29e19d2db13466202f7ff58903232c6779cf73a402a5a14884feb37618dd1",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockTestContent.java",
+      "origin": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockTestContent.java",
+      "sha256": "cfd515c4deea95223018743f427e9e9cdeb542854e1bf03cc8aaa16b523a7921",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockDemo.java",
+      "origin": "src/gameTest/java/cn/blockforge/generated/limitism/gametest/MultiblockDemo.java",
+      "sha256": "d9b3a3a7412d60d78559245b6f88e14cd2b5471849311c3619ecd5d8f8ab8f6f",
+      "transformation": "none"
+    },
+    {
+      "path": "src/test/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockStructureValidatorTest.java",
+      "origin": "src/test/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockStructureValidatorTest.java",
+      "sha256": "4b8b90987f8a0bb0a1c75495cac3e23f07ed0b1cd480fa6289b4e0be362dd3bc",
+      "transformation": "none"
+    },
+    {
+      "path": "src/test/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchCapacityTest.java",
+      "origin": "src/test/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchCapacityTest.java",
+      "sha256": "d3892f446ecedebc004d9385038953a32adfc1239d4aca23743175da61de4e50",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/runtime/MachineCapacity.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/runtime/MachineCapacity.java",
+      "sha256": "5ee1de353057c179d11f04d5255870e6f99e4e765c36ed2e6e60a3f4a27d6e63",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_controller_zmp.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_controller_zmp.json",
+      "sha256": "e51f1fad2f0c98e2d78dc685fe8a357495fa49b9e68dad2f5a553df551850434",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockStructureValidator.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockStructureValidator.java",
+      "sha256": "a28e79aa36f5a52b32a258041948861172183701c5444ceb75f4dd63bb393f87",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockRecipeProcessor.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockRecipeProcessor.java",
+      "sha256": "812b4099c5613bc97fbe616d282656da2619cf3a94b4028fcfba2256cfc318d5",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchStorage.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchStorage.java",
+      "sha256": "5c1ed4f12194f3e3bc4b3dbfcb0ea0025fe0661a9edcadcf4ce22e772d507574",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchRole.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchRole.java",
+      "sha256": "52a85271252aa078ca002d6a2c9ec98ce2e019dc527f8d86045e5dc36c5f072c",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchDefinition.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchDefinition.java",
+      "sha256": "a82703248c4f69449ccf44507107fb42a35a7f1426edc184410849b442168b59",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchBlockEntity.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockHatchBlockEntity.java",
+      "sha256": "62cd0cc992186227ae582532ba02e57e02815cd50f150e7485062696294bb7de",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockControllerDefinition.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockControllerDefinition.java",
+      "sha256": "934fb2631fce631a830e4fc7869af2dd2130383188d510620c81b3fb50231c81",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockControllerBlockEntity.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockControllerBlockEntity.java",
+      "sha256": "d59532f0fad15c3bac9413cd2dc92571ed2e3f6b78bb3bb5d48b45c6d22d6ecc",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockBlueprint.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockBlueprint.java",
+      "sha256": "43d35c93b5501f8e66d4afccf2f60c5fe4eec8328af35ca97758875b31c60428",
+      "transformation": "none"
+    },
+    {
+      "path": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockResourcePlan.java",
+      "origin": "src/main/java/cn/blockforge/generated/limitism/machine/multiblock/MultiblockResourcePlan.java",
+      "sha256": "9bdbd3b7e2249ce55da246271d0432dfa0caf943db5c62ab07144a3871719caf",
+      "transformation": "none"
+    },
+    {
+      "path": "LICENSE",
+      "origin": "LICENSE",
+      "sha256": "4616b49a5c69a6b43a171b67d7d3ea5dff46c25d565c34f8a56306b7740937a7",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_core.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_core.json",
+      "sha256": "f05beae952349ac295b817088ddc5d4c5118da7b506b55900c3c587f1713e3f4",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_energy_input.json",
+      "sha256": "def67c611939d582dc074d71107606345eef91e5e992bf831cbfe03a13427f9f",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_dp_energy_input.json",
+      "sha256": "07e702f0ef81334a2ae1833383809d94407943bdbaea535543422e08626f8925",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_demo_controller_dp_on.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_demo_controller_dp_on.json",
+      "sha256": "9980cb93d800c713605d474ebec24ca4ba92dbbbc0fc31c540c296efd4f6ca79",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_demo_controller_dp_off.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_demo_controller_dp_off.json",
+      "sha256": "7d95dd616be8e31f0cee91332fd65b3edd9647b6a58341cbfbdbf39e866b069f",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_core.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_core.json",
+      "sha256": "a21a1390eb84538e87643bfa262f2aa1a60ec392cf2cd36c4cd62b0bf2284bde",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_zmp_on.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_zmp_on.json",
+      "sha256": "4a93d21fefdf700e35c791d8f2c4c9a97c4b4b2c8ff009af3a7ea91e3a27ef7f",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_zmp_off.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_zmp_off.json",
+      "sha256": "130b03f6e4a39c2883a8377f6bc5a178f1061688c5963db4b0b598e22cd8de0d",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_dp_on.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_dp_on.json",
+      "sha256": "9980cb93d800c713605d474ebec24ca4ba92dbbbc0fc31c540c296efd4f6ca79",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_dp_off.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_controller_dp_off.json",
+      "sha256": "7d95dd616be8e31f0cee91332fd65b3edd9647b6a58341cbfbdbf39e866b069f",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_demo_controller_dp.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_demo_controller_dp.json",
+      "sha256": "8ab6233c08ee4d4d4a8dfcf3a22989deae0a963baa52a7a5bb7d0690e148a238",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_casing.json",
+      "origin": "src/gameTest/resources/assets/limitism/models/block/test_multiblock_casing.json",
+      "sha256": "8cda2fe6095d182790d337e8fa4f2024ff37b1e1e69661d3427200210ceb35fe",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_item_input.json",
+      "sha256": "c407c0fa7d79efea31c0082efe700261135b19a8b07785f9a9124cf54fec55c1",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_fluid_output.json",
+      "sha256": "a649f1f4ad9cf2f93f679dc7147a2d9cd6cc38558ad85b4e087412c204a8393a",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_fluid_input.json",
+      "sha256": "fc54cd0ad58f6a9ac64639e75b71fc69a7885298141d234027403dafdf6857f5",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_energy_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_energy_input.json",
+      "sha256": "e4b8abe5d8123b6c0fb3c1d9a64fc344585424ec944b85f1430e43809edc218a",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_item_output.json",
+      "sha256": "24110c8e276a7e5f6773102983fea9981424a20f073f22aa31878f806d5b00a2",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_item_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_item_input.json",
+      "sha256": "40017db141895626fcbaa894ce5df7d5aef49701521c92d1cdb617e4a0ade120",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_fluid_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_fluid_output.json",
+      "sha256": "9c0e0b7dda5ade4b8c09f3b49f4fb003a2dbb6b3d407c123b60e9ab4b614779d",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_fluid_input.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_dp_fluid_input.json",
+      "sha256": "8c4c4ca9627366e750cb9f5b1d3c8e9bb75957ddd009749cab0e3250e0e8fb54",
+      "transformation": "none"
+    },
+    {
+      "path": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_item_output.json",
+      "origin": "src/gameTest/resources/assets/limitism/blockstates/test_multiblock_zmp_item_output.json",
+      "sha256": "09e4be80a0014a5d8e18d47792f1d275dee7b7ddace726f9642821a32f988f2c",
+      "transformation": "none"
+    },
+    {
+      "path": "docs/images/demo-texture-sheet.png",
+      "origin": ".dev-runtime/multiblock-demo-assets.png",
+      "sha256": "0f25db54c25bb2f73c0fc60bb3cd485e983302728fc34c749b70d8062247f926",
+      "transformation": "none"
+    }
+  ]
+}

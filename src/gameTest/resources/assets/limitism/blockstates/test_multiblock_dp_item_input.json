@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "limitism:block/test_multiblock_dp_item_input"
+    }
+  }
+}
